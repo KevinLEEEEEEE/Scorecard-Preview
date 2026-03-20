@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>创建评分卡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="ghost-icon" type="button" aria-label="返回">
+            <span class="icon">←</span>
+          </button>
+          <span class="back-label">返回</span>
+          <span class="divider"></span>
+          <h1>创建评分卡</h1>
+        </div>
+        <nav class="stepper" aria-label="创建评分卡步骤">
+          <button class="step is-active" data-step-target="0" type="button">
+            <span class="step-index">1</span>
+            <span>模板设置</span>
+          </button>
+          <button class="step" data-step-target="1" type="button">
+            <span class="step-index">2</span>
+            <span>评估指标</span>
+          </button>
+          <button class="step" data-step-target="2" type="button">
+            <span class="step-index">3</span>
+            <span>等级计算</span>
+          </button>
+          <button class="step" data-step-target="3" type="button">
+            <span class="step-index">4</span>
+            <span>模板预览</span>
+          </button>
+        </nav>
+      </header>
+
+      <main class="workspace">
+        <section class="screen is-active" data-screen="0">
+          <div class="notice-banner">
+            <span class="notice-dot">i</span>
+            <span>评分卡提交后仍可编辑，编辑后不影响历史绩效数据。详情可参考</span>
+            <a href="#">评分卡填写指南</a>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Step 01</p>
+                <h2>基础信息</h2>
+              </div>
+              <span class="status-pill">模板草稿</span>
+            </div>
+
+            <div class="form-grid">
+              <label class="field field-span-3">
+                <span class="field-label required">语言</span>
+                <div class="checkbox-row">
+                  <label class="checkbox-card">
+                    <input type="checkbox" checked />
+                    <span>中文</span>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" checked />
+                    <span>英文</span>
+                  </label>
+                </div>
+              </label>
+
+              <label class="field">
+                <span class="field-label required">名称（中文）</span>
+                <input type="text" value="2025年物流-企业物流-大件（仓配）供应商绩效评分" />
+              </label>
+              <label class="field">
+                <span class="field-label required">名称（英文）</span>
+                <input type="text" value="2025 Logistics - Large-item Warehousing Distribution Supplier Scorecard" />
+              </label>
+              <label class="field">
+                <span class="field-label">备注（中文）</span>
+                <input type="text" placeholder="请输入" />
+              </label>
+              <label class="field">
+                <span class="field-label">备注（英文）</span>
+                <input type="text" placeholder="Please enter" />
+              </label>
+              <label class="field">
+                <span class="field-label required">管理员</span>
+                <div class="token-input">
+                  <span class="avatar">李</span>
+                  <span class="token">李依依 <button type="button">×</button></span>
+                </div>
+              </label>
+              <label class="field">
+                <span class="field-label">共享部门</span>
+                <select>
+                  <option>请选择</option>
+                  <option>采购中心</option>
+                  <option>质量管理部</option>
+                  <option>研发合作部</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Step 01</p>
+                <h2>评估维度</h2>
+              </div>
+            </div>
+
+            <div class="dimension-table">
+              <div class="table-head">
+                <span>维度名称</span>
+                <span>权重</span>
+                <span>低分必填等级</span>
+                <span>评估规则</span>
+                <span>操作</span>
+              </div>
+              <div id="dimensionRows"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="1">
+          <div class="subnav">
+            <div class="subnav-tabs" id="dimensionTabs"></div>
+            <div class="subnav-actions">
+              <button class="ghost-button" type="button">批量导入</button>
+              <button class="ghost-button" type="button">批量导出</button>
+            </div>
+          </div>
+          <div id="indicatorView" class="anchor-layout"></div>
+        </section>
+
+        <section class="screen" data-screen="2">
+          <div class="card rules-card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Step 03</p>
+                <h2>等级计算规则</h2>
+              </div>
+            </div>
+            <div class="rule-grid" id="ruleGrid"></div>
+          </div>
+
+          <div class="card preview-band">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Preview</p>
+                <h2>等级分布预览</h2>
+              </div>
+            </div>
+            <div class="band-grid" id="bandGrid"></div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="3">
+          <div class="preview-layout">
+            <aside class="template-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Library</p>
+                  <h2>模板列表</h2>
+                </div>
+                <button class="secondary-button" type="button">新建模板</button>
+              </div>
+              <div class="template-card is-selected">
+                <div class="template-card-header">
+                  <div>
+                    <strong>年度绩效模板</strong>
+                    <span class="tiny-pill">年度</span>
+                  </div>
+                  <div class="icon-actions">
+                    <button type="button">✎</button>
+                    <button type="button">🗑</button>
+                  </div>
+                </div>
+                <div class="template-mini-table" id="templateMiniTable"></div>
+              </div>
+            </aside>
+            <div class="preview-resizer" id="previewResizer" aria-label="调整左右面板宽度" role="separator"></div>
+
+            <section class="preview-panel">
+              <div class="preview-toolbar">
+                <div class="preview-top-tabs">
+                  <button class="preview-tab is-active" type="button">绩效评估</button>
+                  <button class="preview-tab" type="button">综合绩效评估</button>
+                </div>
+                <div class="preview-language-switch">
+                  <button class="preview-tab is-active" type="button">中文</button>
+                  <button class="preview-tab" type="button">英文</button>
+                </div>
+              </div>
+              <div class="preview-content">
+                <div class="preview-dimension-tabs" id="previewDimensionTabs"></div>
+                <div id="previewSections"></div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="bottom-bar">
+        <div class="bottom-hint">
+          <span class="notice-dot">i</span>
+          <span>4 个字段待填写</span>
+          <a href="#">去完善</a>
+        </div>
+        <div class="bottom-actions">
+          <span class="autosave">12:36 已保存</span>
+          <button class="secondary-button" id="prevButton" type="button">上一步</button>
+          <button class="primary-button" id="nextButton" type="button">下一步</button>
+        </div>
+      </footer>
+    </div>
+
+    <div class="modal-backdrop is-hidden" id="groupModalBackdrop">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="groupModalTitle">
+        <div class="modal-header">
+          <div>
+            <h2 id="groupModalTitle">指标分组管理</h2>
+          </div>
+          <button class="ghost-icon" id="closeGroupModal" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="group-manager-list" id="groupManagerList"></div>
+        <div class="modal-footer">
+          <button class="text-button" id="addGroupButton" type="button">＋ 添加分组</button>
+          <div class="modal-actions">
+            <button class="secondary-button" id="cancelGroupButton" type="button">取消</button>
+            <button class="primary-button" id="saveGroupButton" type="button">确定</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
