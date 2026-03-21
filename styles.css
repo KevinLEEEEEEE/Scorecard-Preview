@@ -79,6 +79,7 @@ button {
   align-items: center;
   justify-content: flex-start;
   gap: 24px;
+  min-height: 69px;
   padding: 14px 28px;
   border-bottom: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.96);
@@ -115,6 +116,8 @@ button {
 .topbar-left {
   position: relative;
   z-index: 1;
+  gap: 12px;
+  width: 163px;
 }
 
 .topbar-left h1,
@@ -136,33 +139,26 @@ button {
   color: var(--text);
 }
 
-.back-label {
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.divider {
-  width: 1px;
-  height: 24px;
-  background: var(--line-strong);
-}
-
 .stepper {
   gap: 8px;
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
+  width: 504px;
 }
 
 .step {
   border: none;
   background: transparent;
   color: var(--muted);
+  width: 120px;
+  min-height: 46px;
   padding: 8px 12px;
   border-radius: 999px;
   display: flex;
   align-items: center;
   gap: 10px;
+  justify-content: flex-start;
 }
 
 .step.is-active {
@@ -214,6 +210,7 @@ button {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-height: 51px;
   padding: 14px 18px;
   border-radius: 14px;
   background: #eef4ff;
@@ -249,7 +246,7 @@ button {
 .preview-panel {
   background: var(--surface);
   border-radius: var(--radius-xl);
-  padding: 24px 28px;
+  padding: 24px 29px;
 }
 
 .card-header,
@@ -259,6 +256,15 @@ button {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 20px;
+}
+
+.screen[data-screen="0"] .card-header {
+  margin-bottom: 20px;
+}
+
+.screen[data-screen="0"] .card-header h2 {
+  font-size: 18px;
+  line-height: 27px;
 }
 
 .eyebrow {
@@ -348,7 +354,9 @@ input[disabled] {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
+  min-width: 86px;
+  min-height: 43px;
+  padding: 10px 18px;
   border-radius: 12px;
   background: #fff;
   border: 1px solid var(--line);
@@ -448,6 +456,15 @@ input[disabled] {
   min-height: 68px;
   padding: 0 16px;
   border-top: 1px solid var(--line);
+}
+
+.table-head {
+  min-height: 54px;
+}
+
+.screen[data-screen="0"] .table-head,
+.screen[data-screen="0"] .table-row {
+  grid-template-columns: 346px 231px 347px 462px 120px;
 }
 
 .table-head > :last-child,
@@ -840,9 +857,14 @@ input[disabled] {
   z-index: 15;
   justify-content: space-between;
   gap: 20px;
-  padding: 14px 24px;
+  min-height: 71px;
+  padding: 14px 24px 14px 48px;
   background: rgba(255, 255, 255, 0.96);
   border-top: 1px solid var(--line);
+}
+
+.bottom-hint {
+  gap: 8px;
 }
 
 .bottom-actions {
@@ -851,6 +873,13 @@ input[disabled] {
 
 .autosave {
   color: var(--muted);
+  font-size: 14px;
+}
+
+.bottom-bar .primary-button,
+.bottom-bar .secondary-button {
+  min-width: 76px;
+  padding: 0;
 }
 
 .drag-label {
